@@ -25,6 +25,7 @@ import LocationPopup from "@/components/popups/LocationPopup";
 import GetToLoginPopup from "@/components/popups/GetToLoginPopup";
 import { IUser } from "@/interfaces/User";
 import { IPost } from "@/interfaces/Post";
+import { useTranslation } from "@/utils/i18n";
 
 function Profile() {
 	const router = useRouter();
@@ -46,6 +47,8 @@ function Profile() {
 
 	// Определяем, чей профиль открыт: свой или чужой
 	const isMyProfile = !id || currentUser?.id === Number(id);
+
+	const t = useTranslation();
 
 	const visitedLocations = [
 		...new Set(userPosts.map(p => p.location).filter(Boolean))
@@ -105,7 +108,7 @@ function Profile() {
 						className={`${styles.profile__locations} ${styles.profile__block}`}
 					>
 						<p className={styles["profile__locations-title"]}>
-							Посещённые места
+							{t.visitedPlaces}
 						</p>
 						<ul className={styles["profile__locations-list"]}>
 							{visitedLocations.map((loc, i) => (
@@ -120,7 +123,7 @@ function Profile() {
 
 				{user && (
 					<div className={styles.profile__content}>
-						<h2 className={styles["profile__content-title"]}>Недавние посты</h2>
+						<h2 className={styles["profile__content-title"]}>{t.recentPosts}</h2>
 						<ul className={styles["profile__content-list"]}>
 							{isMyProfile && (
 								<button
@@ -131,7 +134,7 @@ function Profile() {
 										className={styles["profile__content-add-button-logo"]}
 									></div>
 									<p className={styles["profile__content-add-button-text"]}>
-										Добавить пост
+										{t.addPost}
 									</p>
 								</button>
 							)}

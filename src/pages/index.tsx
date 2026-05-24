@@ -18,6 +18,7 @@ import LocationPopup from "@/components/popups/LocationPopup";
 import FullPostPopup from "@/components/popups/FullPostPopup";
 import { openLocationPopup } from "@/redux/slices/popupSlice";
 import { GigaChatButton } from "@/components/Gigachat";
+import { useTranslation } from "@/utils/i18n";
 
 export default function NewsFeed() {
 	const dispatch = useDispatch<AppDispatch>();
@@ -50,6 +51,8 @@ export default function NewsFeed() {
 		dispatch(fetchAllPosts());
 		dispatch(fetchTopLocations());
 	}, [dispatch, userToken]);
+
+	const t = useTranslation();
 
 	const handleOpenLocationPopup = (locationData: IPost) => {
 		dispatch(openLocationPopup(locationData));
@@ -109,7 +112,7 @@ export default function NewsFeed() {
 								{topLocations.length > 0 && (
 									<div className={styles.main__destinations}>
 										<h2 className={styles["main__destinations-title"]}>
-											Популярные места
+											{t.popularPlaces}
 										</h2>
 										<ul className={styles["main__destinations-list"]}>
 											{loadingTopLocations ? (

@@ -19,10 +19,14 @@ export const fetchGigaPlace = createAsyncThunk(
 
 export const fetchPersonalizedGigaPlace = createAsyncThunk(
 	"gpt/fetchPersonalizedPlace",
-	async (locations: string[], thunkAPI) => {
+	async (
+		{ locations, language }: { locations: string[]; language: string },
+		thunkAPI
+	) => {
 		try {
 			const response = await axios.post(`${API_URL}/suggest-personalized`, {
-				locations
+				locations,
+				language
 			});
 			return response.data.place;
 		} catch (error) {

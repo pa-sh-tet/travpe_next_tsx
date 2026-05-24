@@ -15,6 +15,7 @@ import { likePost, unlikePost } from "@/redux/actions/likeActions";
 import { useState } from "react";
 import { fetchPostById } from "@/redux/actions/postActions";
 import Link from "next/link";
+import { useTranslation } from "@/utils/i18n";
 
 export default function Post({ post }: { post: IPost }) {
 	const router = useRouter();
@@ -37,9 +38,10 @@ export default function Post({ post }: { post: IPost }) {
 	const isMyProfile = !id || currentUser?.id === Number(id);
 
 	const [isKebabMenuOpen, setIsKebabMenuOpen] = useState<boolean>(false);
+	const t = useTranslation();
 
 	const date = new Date(post.createdAt);
-	const formattedDate = date.toLocaleDateString("ru-RU", {
+	const formattedDate = date.toLocaleDateString(t.locale, {
 		year: "numeric",
 		month: "long",
 		day: "numeric"
@@ -122,23 +124,24 @@ export default function Post({ post }: { post: IPost }) {
 								>
 									{post.comments && post.comments.length > 0 && (
 										<div className={styles["post__comments-avatars"]}>
-											{post.comments.map(c => (
-												<div
-													key={c.id}
-													style={{
-														backgroundImage: `url(${c.user.avatar})`
-													}}
-												/>
-											))}
+											{Array.from(new Set(post.comments.map(c => c.user.id)))
+												.map(userId =>
+													post.comments!.find(c => c.user.id === userId)
+												)
+												.map(c => (
+													<div
+														key={c!.user.id}
+														style={{
+															backgroundImage: `url(${c!.user.avatar})`
+														}}
+													/>
+												))}
 										</div>
 									)}
+
 									<span className={styles["post__comments-count"]}>
 										{post._count!.comments}{" "}
-										{post._count!.comments === 1
-											? "комментарий"
-											: post._count!.comments < 5
-												? "комментария"
-												: "комментариев"}
+										{t.commentCount(post._count!.comments)}
 									</span>
 								</div>
 							)}

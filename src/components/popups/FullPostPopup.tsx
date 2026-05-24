@@ -18,10 +18,12 @@ import {
 } from "@/redux/actions/commentActions";
 import Comment from "@/components/Comment";
 import { useEffect, useState } from "react";
+import { useTranslation } from "@/utils/i18n";
 
 export default function FullPostPopup() {
 	const dispatch = useDispatch<AppDispatch>();
 	const [commentText, setCommentText] = useState("");
+	const t = useTranslation();
 
 	const {
 		statusPostById,
@@ -74,7 +76,7 @@ export default function FullPostPopup() {
 	};
 
 	const date = new Date(postDataById.createdAt);
-	const formattedDate = date.toLocaleDateString("ru-RU", {
+	const formattedDate = date.toLocaleDateString(t.locale, {
 		year: "numeric",
 		month: "long",
 		day: "numeric"
@@ -165,12 +167,12 @@ export default function FullPostPopup() {
 							</div>
 							<div className={commentStyles.comments}>
 								<p className={commentStyles.comments__title}>
-									Комментарии{comments.length > 0 && ` (${comments.length})`}
+									{t.comments}{comments.length > 0 && ` (${comments.length})`}
 								</p>
 								<div className={commentStyles.comments__list}>
 									{comments.length === 0 ? (
 										<p className={commentStyles.comments__empty}>
-											Комментариев пока нет
+											{t.noComments}
 										</p>
 									) : (
 										comments.map(comment => (
@@ -185,7 +187,7 @@ export default function FullPostPopup() {
 									>
 										<input
 											className={commentStyles.comments__input}
-											placeholder="Написать комментарий..."
+											placeholder={t.writeComment}
 											value={commentText}
 											onChange={e => setCommentText(e.target.value)}
 											maxLength={280}
@@ -195,12 +197,12 @@ export default function FullPostPopup() {
 											className={commentStyles.comments__submit}
 											disabled={commentLoading || !commentText.trim()}
 										>
-											{commentLoading ? "..." : "Отправить"}
+											{commentLoading ? "..." : t.send}
 										</button>
 									</form>
 								) : (
 									<p className={commentStyles["comments__login-hint"]}>
-										Войдите, чтобы оставить комментарий
+										{t.loginToComment}
 									</p>
 								)}
 							</div>

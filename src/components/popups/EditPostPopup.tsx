@@ -1,5 +1,6 @@
 import styles from "@/styles/Popup.module.scss";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "@/utils/i18n";
 import PopupWithForm from "./PopupWithForm";
 import {
 	fetchAllUserPosts,
@@ -16,6 +17,7 @@ import LocationInput from "../LocationInput";
 
 function EditPostPopup() {
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 	const [link, setLink] = useState<string>("");
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -148,10 +150,10 @@ function EditPostPopup() {
 
 	return (
 		<PopupWithForm
-			title="Редактировать пост"
+			title={t.editPost}
 			name="edit-post"
 			status={status}
-			buttonText="СОХРАНИТЬ"
+			buttonText={t.save}
 			isOpen={isEditPostPopupOpen}
 			onSubmit={handleEditPost}
 			onClose={() => dispatch(closeEditPostPopup())}
@@ -159,7 +161,7 @@ function EditPostPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Текст поста"
+					placeholder={t.postText}
 					id="place-input"
 					name="name"
 					type="text"
@@ -173,7 +175,7 @@ function EditPostPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Ссылка на изображение"
+					placeholder={t.imageUrl}
 					id="link-input"
 					name="link"
 					type="url"

@@ -12,6 +12,7 @@ import {
 	isEmailAvailable
 } from "@/redux/actions/userActions";
 import { isValidUrl } from "@/utils/functions";
+import { useTranslation } from "@/utils/i18n";
 
 function Login() {
 	const [username, setUsername] = useState<string>("");
@@ -29,6 +30,7 @@ function Login() {
 	const { loading, userToken }: { loading: boolean; userToken: string | null } =
 		useSelector((state: RootState) => state.auth);
 	const router = useRouter();
+	const t = useTranslation();
 
 	const handleRegister = async (e: FormEvent) => {
 		e.preventDefault();
@@ -114,10 +116,10 @@ function Login() {
 				<div className={styles.login__container}>
 					<Link href="/" className={styles.login__main}>
 						<div className={styles["login__main-icon"]}></div>
-						<p className={styles["login__main-text"]}>Главная</p>
+						<p className={styles["login__main-text"]}>{t.homePage}</p>
 					</Link>
 					<Link className={styles["login__logo-link"]} href="/" />
-					<h2 className={styles.login__title}>Добро пожаловать!</h2>
+					<h2 className={styles.login__title}>{t.welcomeNew}</h2>
 					<form
 						className={styles.login__form}
 						onSubmit={handleRegister}
@@ -125,11 +127,11 @@ function Login() {
 					>
 						<div className={styles["login__form-item"]}>
 							<label htmlFor="name" className={styles.login__label}>
-								Имя
+								{t.nameLabel}
 							</label>
 							<input
 								className={styles.login__input}
-								placeholder="Введите имя"
+								placeholder={t.namePlaceholder}
 								name="name"
 								id="name"
 								type="name"
@@ -149,7 +151,7 @@ function Login() {
 							</label>
 							<input
 								className={styles.login__input}
-								placeholder="Введите email"
+								placeholder={t.emailPlaceholder}
 								name="email"
 								id="email"
 								type="email"
@@ -164,10 +166,10 @@ function Login() {
 						</div>
 						<div className={styles["login__form-item"]}>
 							<label htmlFor="avatar" className={styles.login__label}>
-								Аватар* (необязательно)
+								{t.avatarLabel}
 							</label>
 							<input
-								placeholder="Введите ссылку на аватар"
+								placeholder={t.avatarPlaceholder}
 								className={styles.login__input}
 								name="avatar"
 								id="avatar"
@@ -181,11 +183,11 @@ function Login() {
 						</div>
 						<div className={styles["login__form-item"]}>
 							<label htmlFor="password" className={styles.login__label}>
-								Пароль
+								{t.passwordLabel}
 							</label>
 							<input
 								className={styles.login__input}
-								placeholder="Введите пароль"
+								placeholder={t.passwordPlaceholder}
 								name="password"
 								id="password"
 								type="password"
@@ -204,15 +206,23 @@ function Login() {
 							type="submit"
 							disabled={loading}
 						>
-							{loading ? <div className={styles.loader}></div> : "СОЗДАТЬ АККАУНТ"}
+							{loading ? <div className={styles.loader}></div> : t.registerBtn}
 						</button>
 						<span className={styles.login__error}>{registerError}</span>
-						<p className={styles.login__text}>Забыли пароль?</p>
+						<p className={styles.login__text}>{t.forgotPassword}</p>
+						<p className={styles.login__divider}>или</p>
+						<a
+							href={`${process.env.NEXT_PUBLIC_URL}/api/auth/yandex`}
+							className={styles.login__yandex}
+						>
+							<span className={styles["login__yandex-logo"]}>Я</span>
+							{t.loginWithYandex}
+						</a>
 					</form>
 					<p className={styles.login__register}>
-						Уже есть аккаунт?
+						{t.hasAccount}
 						<Link className={styles.login__link} href="/login">
-							Войти
+							{t.toLogin}
 						</Link>
 					</p>
 				</div>

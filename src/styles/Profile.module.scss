@@ -73,6 +73,7 @@
 		position: absolute;
 		top: 20px;
 		right: 20px;
+		filter: var(--icon-filter);
 	}
 
 	&__info {
@@ -225,7 +226,7 @@
 		&-title {
 			font-size: 18px;
 			font-weight: 600;
-			color: #182a3d;
+			color: var(--color-text-primary);
 		}
 
 		&-list {
@@ -240,7 +241,7 @@
 			flex-direction: row;
 			align-items: center;
 			gap: 6px;
-			background-color: #f0f4ff;
+			background-color: var(--color-surface-secondary);
 			border-radius: 20px;
 			padding: 6px 12px;
 		}
@@ -251,11 +252,12 @@
 			background-image: url("/images/locationIcon.svg");
 			background-size: cover;
 			background-position: center;
+			filter: var(--icon-filter);
 		}
 
 		&-name {
 			font-size: 14px;
-			color: #335eb3;
+			color: var(--color-accent);
 		}
 
 		&-empty {
@@ -317,11 +319,11 @@
 				background-position: center;
 				width: 25px;
 				height: 25px;
-				color: #374456;
+				filter: var(--icon-filter);
 			}
 
 			&-text {
-				color: #374456;
+				color: var(--color-text-secondary);
 				font-size: 17px;
 				line-height: 25px;
 			}

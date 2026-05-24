@@ -8,13 +8,16 @@ import { RootState } from "@/redux/store";
 import { logoutUser } from "@/redux/slices/authSlice";
 import Menu from "./Menu";
 import { openMenuPopup } from "@/redux/slices/popupSlice";
+import { useTranslation } from "@/utils/i18n";
 
 function Header() {
 	const pathname = usePathname();
 	const { userToken }: { userToken: string | null } = useSelector(
 		(state: RootState) => state.auth
 	);
+	const currentUser = useSelector((state: RootState) => state.user.user);
 	const dispatch = useDispatch();
+	const t = useTranslation();
 
 	return (
 		<header className={styles.header}>
@@ -36,7 +39,7 @@ function Header() {
 									pathname === "/" ? styles.home_icon_active : ""
 								}`}
 							/>
-							Главная
+							{t.home}
 						</Link>
 						<Link
 							href="/profile"
@@ -49,7 +52,35 @@ function Header() {
 									pathname === "/profile" ? styles.profile_icon_active : ""
 								}`}
 							/>
-							Профиль
+							{t.profile}
+						</Link>
+						{currentUser?.role === "ADMIN" && (
+							<Link
+								href="/admin"
+								className={`${styles.header__link} ${
+									pathname === "/admin" ? styles.header__link_active : ""
+								}`}
+							>
+								<div
+									className={`${styles["header__link-icon"]} ${styles.admin_icon} ${
+										pathname === "/admin" ? styles.admin_icon_active : ""
+									}`}
+								/>
+								{t.admin}
+							</Link>
+						)}
+						<Link
+							href="/settings"
+							className={`${styles.header__link} ${
+								pathname === "/settings" ? styles.header__link_active : ""
+							}`}
+						>
+							<div
+								className={`${styles["header__link-icon"]} ${styles.settings_icon} ${
+									pathname === "/settings" ? styles.settings_icon_active : ""
+								}`}
+							/>
+							{t.settings}
 						</Link>
 						<Link
 							href="/login"
@@ -63,7 +94,7 @@ function Header() {
 									pathname === "/login" ? styles.header__link_active : ""
 								}`}
 							/>
-							Выйти
+							{t.logout}
 						</Link>
 						<button
 							className={styles.header__burger}
@@ -72,6 +103,19 @@ function Header() {
 					</div>
 				) : (
 					<div className={styles.header__links}>
+						<Link
+							href="/settings"
+							className={`${styles.header__link} ${
+								pathname === "/settings" ? styles.header__link_active : ""
+							}`}
+						>
+							<div
+								className={`${styles["header__link-icon"]} ${styles.settings_icon} ${
+									pathname === "/settings" ? styles.settings_icon_active : ""
+								}`}
+							/>
+							{t.settings}
+						</Link>
 						<Link
 							href="/login"
 							className={`${styles.header__link} ${styles.header__link_menu} ${
@@ -83,7 +127,7 @@ function Header() {
 									pathname === "/login" ? styles.header__link_active : ""
 								}`}
 							/>
-							Войти
+							{t.login}
 						</Link>
 					</div>
 				)}

@@ -2,7 +2,7 @@
 @use "./variables" as *;
 
 .header {
-	background-color: #fff;
+	background-color: var(--color-surface);
 	width: 100%;
 	height: calc(50px - 2 * 10px);
 	display: flex;
@@ -82,7 +82,7 @@
 		align-items: center;
 		font-size: 14px;
 		text-decoration: none;
-		color: #555555;
+		color: var(--color-text-muted);
 		font-weight: normal;
 		font-family: var(--font-poppins);
 
@@ -91,7 +91,7 @@
 		}
 
 		&_active {
-			color: #000;
+			color: var(--color-text-active);
 		}
 
 		&_menu {
@@ -107,6 +107,7 @@
 			background-position: center;
 			margin-bottom: 3px;
 			margin: auto 0;
+			filter: var(--icon-filter);
 
 			&.home_icon {
 				background-image: url("/images/homeIcon.svg");
@@ -126,12 +127,20 @@
 				background-image: url("/images/profileIconFilled.svg");
 			}
 
+			&.admin_icon {
+				background-image: url("/images/adminIcon.svg");
+			}
+
+			&.admin_icon_active {
+				background-image: url("/images/adminIconFilled.svg");
+			}
+
 			&.settings_icon {
-				background-image: url("/images/settingsIcon.png");
+				background-image: url("/images/settingsIcon.svg");
 			}
 
 			&.settings_icon_active {
-				background-image: url("/images/settingsIconFilled.png");
+				background-image: url("/images/settingsIconFilled.svg");
 			}
 
 			&.login_icon {

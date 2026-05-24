@@ -48,7 +48,7 @@
 
 	&__image {
 		width: 100%;
-		min-height: 400px;
+		min-height: 500px;
 		background-size: contain;
 		background-position: center;
 		background-repeat: no-repeat;
@@ -112,11 +112,12 @@
 			background-image: url("/images/locationIcon.svg");
 			background-size: cover;
 			background-position: center;
+			filter: var(--icon-filter);
 		}
 
 		&-value {
 			font-size: 16px;
-			color: #335eb3;
+			color: var(--color-accent);
 		}
 
 		&:hover {
@@ -135,12 +136,12 @@
 
 		&-author {
 			font-size: 18px;
-			color: #182a3d;
+			color: var(--color-text-primary);
 		}
 
 		&-date {
 			font-size: 14px;
-			color: #4f7396;
+			color: var(--color-text-secondary);
 		}
 	}
 
@@ -154,6 +155,7 @@
 			width: 25px;
 			height: 25px;
 			background-image: url("/images/HeartIcon.svg");
+			filter: var(--icon-filter);
 			background-size: cover;
 			background-position: center;
 			background-color: transparent;
@@ -166,7 +168,7 @@
 
 		&-count {
 			font-size: 15px;
-			color: #4b5563;
+			color: var(--color-text-secondary);
 		}
 
 		&-loader {

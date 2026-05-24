@@ -1,3 +1,37 @@
+:root {
+	--color-bg: #f3f4f6;
+	--icon-filter: none;
+	--color-text-active: #000000;
+	--color-surface: #ffffff;
+	--color-surface-secondary: #f0f4ff;
+	--color-text-primary: #182a3d;
+	--color-text-secondary: #4f7396;
+	--color-text-muted: #555555;
+	--color-accent: #335eb3;
+	--color-border: #e2e8f0;
+	--color-shadow: rgba(0, 0, 0, 0.1);
+	--color-input-bg: #f1f5f9;
+	--color-input-border: #d1d5db;
+	--color-input-text: #475569;
+}
+
+[data-theme="dark"] {
+	--color-bg: #0f172a;
+	--icon-filter: brightness(0) invert(1);
+	--color-text-active: #ffffff;
+	--color-surface: #1e293b;
+	--color-surface-secondary: #1e3a5f;
+	--color-text-primary: #f1f5f9;
+	--color-text-secondary: #94a3b8;
+	--color-text-muted: #cbd5e1;
+	--color-accent: #60a5fa;
+	--color-border: #334155;
+	--color-shadow: rgba(0, 0, 0, 0.4);
+	--color-input-bg: #0f172a;
+	--color-input-border: #334155;
+	--color-input-text: #94a3b8;
+}
+
 html {
 	scroll-behavior: smooth;
 }
@@ -20,7 +54,8 @@ body {
 	-moz-text-size-adjust: 100%;
 	text-rendering: optimizeLegibility;
 	font-family: "Inter", Arial, sans-serif;
-	background-color: #f3f4f6;
+	background-color: var(--color-bg);
+	color: var(--color-text-primary);
 	display: flex;
 	align-items: stretch;
 	flex-direction: column;

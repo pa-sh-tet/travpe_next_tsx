@@ -1,5 +1,6 @@
 import styles from "@/styles/Popup.module.scss";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "@/utils/i18n";
 import PopupWithForm from "./PopupWithForm";
 import { createPost, fetchAllUserPosts } from "@/redux/actions/postActions";
 import { useEffect, useState } from "react";
@@ -12,6 +13,7 @@ import LocationInput from "../LocationInput";
 
 function CreatePostPopup() {
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 	const [link, setLink] = useState<string>("");
 	const [content, setContent] = useState<string>("");
 	const [location, setLocation] = useState<string>("");
@@ -109,10 +111,10 @@ function CreatePostPopup() {
 
 	return (
 		<PopupWithForm
-			title="Новый пост"
+			title={t.newPost}
 			name="post"
 			status={status}
-			buttonText="ОПУБЛИКОВАТЬ"
+			buttonText={t.publish}
 			isOpen={isCreatePostPopupOpen}
 			onSubmit={handleCreatePost}
 			onClose={() => dispatch(closeCreatePostPopup())}
@@ -120,7 +122,7 @@ function CreatePostPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Текст поста"
+					placeholder={t.postText}
 					id="place-input"
 					name="name"
 					type="text"
@@ -134,7 +136,7 @@ function CreatePostPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Ссылка на изображение"
+					placeholder={t.imageUrl}
 					id="link-input"
 					name="link"
 					type="url"

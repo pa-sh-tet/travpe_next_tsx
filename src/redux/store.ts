@@ -6,6 +6,8 @@ import { userReducer } from "@/redux/slices/userSlice";
 import { popupReduser } from "./slices/popupSlice";
 import { gptReducer } from "./slices/gptSlice";
 import { commentReducer } from "./slices/commentSlice";
+import { settingsReducer } from "./slices/settingsSlice";
+import { adminReducer } from "./slices/adminSlice";
 
 export const store = configureStore({
 	reducer: {
@@ -15,7 +17,9 @@ export const store = configureStore({
 		user: userReducer,
 		popup: popupReduser,
 		gpt: gptReducer,
-		comments: commentReducer
+		comments: commentReducer,
+		settings: settingsReducer,
+		admin: adminReducer
 	},
 	devTools: true
 });

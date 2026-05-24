@@ -6,13 +6,16 @@ import { AppDispatch, RootState } from "@/redux/store";
 import styles from "@/styles/Menu.module.scss";
 import Link from "next/link";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "@/utils/i18n";
 
 export default function Menu() {
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 
 	const { isMenuPopupOpen }: { isMenuPopupOpen: boolean } = useSelector(
 		(state: RootState) => state.popup
 	);
+	const currentUser = useSelector((state: RootState) => state.user.user);
 
 	if (!isMenuPopupOpen) return null;
 
@@ -31,7 +34,7 @@ export default function Menu() {
 					<div
 						className={`${styles["menu__link-icon"]} ${styles["menu__link-icon-home"]}`}
 					></div>
-					{/* Home */}
+					{t.home}
 				</Link>
 				<Link
 					href="/profile"
@@ -41,7 +44,29 @@ export default function Menu() {
 					<div
 						className={`${styles["menu__link-icon"]} ${styles["menu__link-icon-profile"]}`}
 					></div>
-					{/* Profile */}
+					{t.profile}
+				</Link>
+				{currentUser?.role === "ADMIN" && (
+					<Link
+						href="/admin"
+						className={styles.menu__link}
+						onClick={() => dispatch(closeMenuPopup())}
+					>
+						<div
+							className={`${styles["menu__link-icon"]} ${styles["menu__link-icon-admin"]}`}
+						></div>
+						{t.admin}
+					</Link>
+				)}
+				<Link
+					href="/settings"
+					className={styles.menu__link}
+					onClick={() => dispatch(closeMenuPopup())}
+				>
+					<div
+						className={`${styles["menu__link-icon"]} ${styles["menu__link-icon-settings"]}`}
+					></div>
+					{t.settings}
 				</Link>
 				<Link
 					href="/login"
@@ -54,7 +79,7 @@ export default function Menu() {
 					<div
 						className={`${styles["menu__link-icon"]} ${styles["menu__link-icon-logout"]}`}
 					></div>
-					{/* Logout */}
+					{t.logout}
 				</Link>
 			</nav>
 		</div>

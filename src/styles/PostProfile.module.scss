@@ -1,9 +1,9 @@
 @use "./mixins" as *;
 
 .profile__post {
-	background-color: #fff;
+	background-color: var(--color-surface);
 	border-radius: 10px;
-	box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 5px var(--color-shadow);
 	display: flex;
 	flex-direction: column;
 	position: relative;
@@ -92,7 +92,7 @@
 	}
 
 	&-date {
-		color: #6b7280;
+		color: var(--color-text-secondary);
 		font-size: 13px;
 		line-height: 20px;
 
@@ -122,11 +122,12 @@
 			background-size: cover;
 			background-position: center;
 			background-repeat: no-repeat;
+			@include dark-icon;
 		}
 
 		&-value {
 			@include overflow_style;
-			color: #335eb3;
+			color: var(--color-accent);
 			font-size: 13px;
 			line-height: 20px;
 		}
@@ -160,6 +161,7 @@
 
 		&-button {
 			@include link-style;
+			@include dark-icon;
 			width: 20px;
 			height: 20px;
 			background-image: url("/images/HeartIcon.svg");
@@ -175,7 +177,7 @@
 
 		&-value {
 			font-size: 13px;
-			color: #4b5563;
+			color: var(--color-text-secondary);
 		}
 	}
 
@@ -196,13 +198,17 @@
 	&-menu-icon {
 		width: 30px;
 		height: 30px;
-		border: 1px solid #e2e8f0;
-		background-color: #fff;
+		border: 1px solid var(--color-border);
+		background-color: var(--color-surface);
 		background-size: cover;
 		background-position: center;
 		background-repeat: no-repeat;
 		border-radius: 50%;
 		@include link-style;
+
+		:global([data-theme="dark"]) & {
+			background-color: #e2e8f0;
+		}
 	}
 
 	&-kebab {

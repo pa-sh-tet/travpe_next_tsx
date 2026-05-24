@@ -4,6 +4,7 @@ import { RootState, AppDispatch } from "@/redux/store";
 import { fetchPersonalizedGigaPlace } from "@/redux/actions/gptAction";
 import { resetPlace } from "@/redux/slices/gptSlice";
 import styles from "@/styles/Gpt.module.scss";
+import { useTranslation } from "@/utils/i18n";
 
 export const GigaChatButton = () => {
 	const dispatch = useDispatch<AppDispatch>();
@@ -13,6 +14,9 @@ export const GigaChatButton = () => {
 	const userToken = useSelector((state: RootState) => state.auth.userToken);
 	const userPosts = useSelector((state: RootState) => state.posts.userPosts);
 
+	const t = useTranslation();
+	const language = useSelector((state: RootState) => state.settings.language);
+
 	if (!userToken) return null;
 
 	const visitedLocations = [
@@ -20,7 +24,7 @@ export const GigaChatButton = () => {
 	] as string[];
 
 	const handleClick = () => {
-		dispatch(fetchPersonalizedGigaPlace(visitedLocations));
+		dispatch(fetchPersonalizedGigaPlace({ locations: visitedLocations, language }));
 	};
 
 	const handleReset = () => {
@@ -34,15 +38,15 @@ export const GigaChatButton = () => {
 				className={styles.gpt__button}
 				disabled={loading}
 			>
-				{loading ? "Загрузка..." : "Куда мне поехать?"}
+				{loading ? t.loading : t.whereToGo}
 			</button>
 
 			{place && (
 				<div className={styles.gpt__result}>
-					<h3>Рекомендация:</h3>
+					<h3>{t.recommendation}</h3>
 					<p>{place}</p>
 					<button onClick={handleReset} className={styles.gpt__result__reset}>
-						Очистить
+						{t.clear}
 					</button>
 				</div>
 			)}

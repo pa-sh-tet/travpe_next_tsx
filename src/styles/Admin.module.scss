@@ -1,0 +1,215 @@
+@use "./mixins" as *;
+
+.admin {
+	width: 100%;
+	max-width: 1110px;
+	justify-content: flex-start;
+	margin: 0 auto;
+	padding: 40px 0;
+
+	@include respond-to(desktop) {
+		width: calc(100% - 90px);
+	}
+
+	@include respond-to(500px) {
+		width: calc(100% - 40px);
+		padding: 30px 20px;
+	}
+
+	&__header {
+		margin-bottom: 30px;
+	}
+
+	&__title {
+		font-size: 26px;
+		font-weight: 700;
+		color: var(--color-text-primary);
+	}
+
+	&__subtitle {
+		font-size: 14px;
+		color: var(--color-text-secondary);
+		margin-top: 6px;
+	}
+
+	&__tabs {
+		display: flex;
+		gap: 0;
+		margin-bottom: 25px;
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	&__tab {
+		padding: 12px 24px;
+		background: none;
+		border: none;
+		font-size: 14px;
+		font-weight: 500;
+		cursor: pointer;
+		color: var(--color-text-secondary);
+		border-bottom: 2px solid transparent;
+		margin-bottom: -1px;
+
+		&:hover {
+			opacity: 1;
+			color: var(--color-text-primary);
+		}
+
+		&_active {
+			color: var(--color-accent);
+			border-bottom-color: var(--color-accent);
+		}
+	}
+
+	&__block {
+		@include block_style;
+		overflow-x: auto;
+	}
+
+	&__table {
+		width: 100%;
+		border-collapse: collapse;
+		min-width: 600px;
+	}
+
+	&__th {
+		padding: 12px 16px;
+		text-align: left;
+		font-size: 11px;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		color: var(--color-text-secondary);
+		border-bottom: 1px solid var(--color-border);
+	}
+
+	&__td {
+		padding: 14px 16px;
+		font-size: 14px;
+		color: var(--color-text-primary);
+		border-bottom: 1px solid var(--color-border);
+		vertical-align: middle;
+
+		&:last-child {
+			white-space: nowrap;
+		}
+	}
+
+	&__tr {
+		&:last-child &__td {
+			border-bottom: none;
+		}
+
+		&:hover {
+			background-color: var(--color-surface-secondary);
+		}
+	}
+
+	&__user_cell {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	&__avatar {
+		width: 34px;
+		height: 34px;
+		min-width: 34px;
+		border-radius: 50%;
+		background-size: cover;
+		background-position: center;
+		background-color: var(--color-border);
+	}
+
+	&__username {
+		font-weight: 500;
+	}
+
+	&__email {
+		font-size: 12px;
+		color: var(--color-text-secondary);
+	}
+
+	&__badge {
+		display: inline-block;
+		padding: 3px 10px;
+		border-radius: 12px;
+		font-size: 11px;
+		font-weight: 600;
+
+		&_admin {
+			background: #fef3c7;
+			color: #d97706;
+		}
+
+		&_user {
+			background: var(--color-surface-secondary);
+			color: var(--color-text-secondary);
+		}
+
+		&_blocked {
+			background: #fee2e2;
+			color: #dc2626;
+		}
+
+		&_active {
+			background: #dcfce7;
+			color: #16a34a;
+		}
+	}
+
+	&__btn {
+		padding: 5px 14px;
+		border: none;
+		border-radius: 6px;
+		font-size: 12px;
+		font-weight: 500;
+		cursor: pointer;
+
+		&:hover {
+			opacity: 0.8;
+		}
+
+		&_block {
+			background: #fee2e2;
+			color: #dc2626;
+		}
+
+		&_unblock {
+			background: #dcfce7;
+			color: #16a34a;
+		}
+
+		&_delete {
+			background: #fee2e2;
+			color: #dc2626;
+		}
+	}
+
+	&__content_preview {
+		max-width: 320px;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--color-text-primary);
+	}
+
+	&__muted {
+		color: var(--color-text-secondary);
+		font-size: 13px;
+	}
+
+	&__empty {
+		padding: 60px 20px;
+		text-align: center;
+		color: var(--color-text-secondary);
+	}
+
+	&__denied {
+		@include block_style;
+		padding: 60px;
+		text-align: center;
+		color: var(--color-text-secondary);
+		font-size: 18px;
+	}
+}

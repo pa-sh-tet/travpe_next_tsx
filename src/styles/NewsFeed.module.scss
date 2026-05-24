@@ -110,7 +110,7 @@
 
 		&-tag {
 			font-size: 15px;
-			color: rgba(0, 0, 0, 0.6);
+			color: var(--color-text-secondary);
 			@include overflow_style;
 
 			@include respond-to(tablet) {
@@ -171,10 +171,11 @@
 				background-image: url("/images/placeIcon.svg");
 				background-size: cover;
 				background-position: center;
+				filter: var(--icon-filter);
 			}
 
 			&-name {
-				color: rgba(0, 0, 0, 0.75);
+				color: var(--color-text-primary);
 				font-size: 14px;
 				font-family: var(--font-roboto);
 				font-weight: 600;

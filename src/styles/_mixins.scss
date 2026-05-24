@@ -22,9 +22,9 @@
 
 @mixin block_style {
 	padding: 18px;
-	background-color: #fff;
+	background-color: var(--color-surface);
 	border-radius: 10px;
-	box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+	box-shadow: 0 0 10px var(--color-shadow);
 }
 
 @mixin overflow_style {
@@ -44,4 +44,8 @@
 		cursor: pointer;
 		opacity: 0.7;
 	}
+}
+
+@mixin dark-icon {
+	filter: var(--icon-filter);
 }

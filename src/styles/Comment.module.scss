@@ -32,7 +32,7 @@
 	&__author {
 		font-size: 14px;
 		font-weight: 600;
-		color: #182a3d;
+		color: var(--color-text-primary);
 		text-decoration: none;
 
 		&:hover {
@@ -42,12 +42,12 @@
 
 	&__date {
 		font-size: 12px;
-		color: #4f7396;
+		color: var(--color-text-secondary);
 	}
 
 	&__text {
 		font-size: 14px;
-		color: #374151;
+		color: var(--color-text-primary);
 		line-height: 1.5;
 		word-break: break-word;
 	}
@@ -75,12 +75,12 @@
 	gap: 12px;
 	margin-top: 16px;
 	padding-top: 16px;
-	border-top: 1px solid #e5e7eb;
+	border-top: 1px solid var(--color-border);
 
 	&__title {
 		font-size: 15px;
 		font-weight: 600;
-		color: #182a3d;
+		color: var(--color-text-primary);
 		margin-bottom: 4px;
 	}
 
@@ -105,11 +105,13 @@
 	&__input {
 		flex: 1;
 		padding: 8px 12px;
-		border: 1px solid #d1d5db;
+		border: 1px solid var(--color-input-border);
 		border-radius: 8px;
 		font-size: 14px;
 		outline: none;
 		font-family: inherit;
+		background-color: var(--color-input-bg);
+		color: var(--color-text-primary);
 
 		&:focus {
 			border-color: #335eb3;

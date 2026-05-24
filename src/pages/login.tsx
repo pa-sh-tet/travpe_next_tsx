@@ -8,6 +8,7 @@ import { loginUser } from "@/redux/actions/authActions";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useRouter } from "next/navigation";
 import { isEmailAvailable } from "@/redux/actions/userActions";
+import { useTranslation } from "@/utils/i18n";
 
 function Login() {
 	const [email, setEmail] = useState<string>("");
@@ -21,6 +22,7 @@ function Login() {
 
 	const router = useRouter();
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 
 	useEffect(() => {
 		if (userToken !== null) {
@@ -83,11 +85,10 @@ function Login() {
 				<div className={styles.login__container}>
 					<Link href="/" className={styles.login__main}>
 						<div className={styles["login__main-icon"]}></div>
-						<p className={styles["login__main-text"]}>Главная</p>
+						<p className={styles["login__main-text"]}>{t.homePage}</p>
 					</Link>
 					<Link className={styles["login__logo-link"]} href="/" />
-					{/* TODO добавить смену языка */}
-					<h2 className={styles.login__title}>Рады вас видеть!</h2>
+					<h2 className={styles.login__title}>{t.welcomeBack}</h2>
 					<form
 						className={styles.login__form}
 						onSubmit={handleLogin}
@@ -99,7 +100,7 @@ function Login() {
 							</label>
 							<input
 								className={styles.login__input}
-								placeholder="Введите email"
+								placeholder={t.emailPlaceholder}
 								name="email"
 								id="email"
 								type="email"
@@ -113,11 +114,11 @@ function Login() {
 						</div>
 						<div className={styles["login__form-item"]}>
 							<label htmlFor="password" className={styles.login__label}>
-								Пароль
+								{t.passwordLabel}
 							</label>
 							<input
 								className={styles.login__input}
-								placeholder="Введите пароль"
+								placeholder={t.passwordPlaceholder}
 								name="password"
 								id="password"
 								type="password"
@@ -134,7 +135,7 @@ function Login() {
 							type="submit"
 							disabled={loading}
 						>
-							{loading ? <div className={styles.loader}></div> : "ВОЙТИ"}
+							{loading ? <div className={styles.loader}></div> : t.loginBtn}
 						</button>
 						{loginError && (
 							<span
@@ -144,12 +145,20 @@ function Login() {
 								{loginError}
 							</span>
 						)}
-						<p className={styles.login__text}>Забыли пароль?</p>
+						<p className={styles.login__text}>{t.forgotPassword}</p>
+						<p className={styles.login__divider}>или</p>
+						<a
+							href={`${process.env.NEXT_PUBLIC_URL}/api/auth/yandex`}
+							className={styles.login__yandex}
+						>
+							<span className={styles["login__yandex-logo"]}>Я</span>
+							{t.loginWithYandex}
+						</a>
 					</form>
 					<p className={styles.login__register}>
-						Нет аккаунта?
+						{t.noAccount}
 						<Link className={styles.login__link} href="/register">
-							Зарегистрироваться
+							{t.toRegister}
 						</Link>
 					</p>
 				</div>

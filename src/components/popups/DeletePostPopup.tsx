@@ -1,11 +1,13 @@
 import { closeDeletePostPopup } from "@/redux/slices/popupSlice";
 import PopupWithForm from "./PopupWithForm";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "@/utils/i18n";
 import { AppDispatch, RootState } from "@/redux/store";
 import { deletePost } from "@/redux/actions/postActions";
 
 function DeletePostPopup() {
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 
 	const {
 		isDeletePostPopupOpen,
@@ -29,14 +31,14 @@ function DeletePostPopup() {
 	return (
 		<PopupWithForm
 			name="deletePost"
-			title="Удалить пост"
+			title={t.deletePost}
 			status={status}
-			buttonText="УДАЛИТЬ"
+			buttonText={t.deleteAction}
 			isOpen={isDeletePostPopupOpen}
 			onSubmit={handleDeletePost}
 			onClose={() => dispatch(closeDeletePostPopup())}
 		>
-			<p>Вы уверены, что хотите удалить этот пост?</p>
+			<p>{t.confirmDeletePost}</p>
 		</PopupWithForm>
 	);
 }

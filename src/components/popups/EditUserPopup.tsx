@@ -1,5 +1,6 @@
 import styles from "@/styles/Popup.module.scss";
 import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "@/utils/i18n";
 import PopupWithForm from "./PopupWithForm";
 import { useCallback, useEffect, useState } from "react";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -15,6 +16,7 @@ import { isValidUrl } from "@/utils/functions";
 
 function EditUserPopup() {
 	const dispatch = useDispatch<AppDispatch>();
+	const t = useTranslation();
 	const [name, setName] = useState<string>("");
 	const [email, setEmail] = useState<string>("");
 	const [avatar, setAvatar] = useState<string>("");
@@ -122,10 +124,10 @@ function EditUserPopup() {
 
 	return (
 		<PopupWithForm
-			title="Редактировать профиль"
+			title={t.editProfile}
 			name="edit-user"
 			status={status}
-			buttonText="СОХРАНИТЬ"
+			buttonText={t.save}
 			isOpen={isEditUserPopupOpen}
 			onSubmit={handleEditUser}
 			onClose={() => dispatch(closeEditUserPopup())}
@@ -133,7 +135,7 @@ function EditUserPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Имя"
+					placeholder={t.nameLabel}
 					id="name-input"
 					name="name"
 					type="text"
@@ -163,7 +165,7 @@ function EditUserPopup() {
 			<div className={styles.popup__item}>
 				<input
 					className={styles.popup__input}
-					placeholder="Ссылка на аватар"
+					placeholder={t.avatarUrl}
 					id="avatar-input"
 					name="avatar"
 					type="url"

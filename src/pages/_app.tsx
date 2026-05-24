@@ -11,7 +11,6 @@ import { RootState } from "@/redux/store";
 import { setUserToken } from "@/redux/slices/authSlice";
 import {
 	initSettings,
-	setTheme,
 	Theme,
 	Language
 } from "@/redux/slices/settingsSlice";

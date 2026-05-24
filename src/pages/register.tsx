@@ -210,12 +210,12 @@ function Login() {
 						</button>
 						<span className={styles.login__error}>{registerError}</span>
 						<p className={styles.login__text}>{t.forgotPassword}</p>
-						<p className={styles.login__divider}>или</p>
+						<p className={styles.login__divider}>{t.or}</p>
 						<a
 							href={`${process.env.NEXT_PUBLIC_URL}/api/auth/yandex`}
 							className={styles.login__yandex}
 						>
-							<span className={styles["login__yandex-logo"]}>Я</span>
+							<span className={styles["login__yandex-icon"]} />
 							{t.loginWithYandex}
 						</a>
 					</form>

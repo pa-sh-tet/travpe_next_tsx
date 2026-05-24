@@ -84,6 +84,7 @@ export interface Translations {
 	homePage: string;
 	loginWithYandex: string;
 	signingIn: string;
+	or: string;
 }
 
 const ru: Translations = {
@@ -154,8 +155,9 @@ const ru: Translations = {
 	hasAccount: "Уже есть аккаунт?",
 	toLogin: "Войти",
 	homePage: "Главная",
-	loginWithYandex: "Войти через Яндекс ID",
-	signingIn: "Выполняется вход..."
+	loginWithYandex: "Войти с Яндекс ID",
+	signingIn: "Выполняется вход...",
+	or: "или"
 };
 
 const en: Translations = {
@@ -226,7 +228,8 @@ const en: Translations = {
 	toLogin: "Log in",
 	homePage: "Home",
 	loginWithYandex: "Sign in with Yandex ID",
-	signingIn: "Signing in..."
+	signingIn: "Signing in...",
+	or: "or"
 };
 
 const translations: Record<string, Translations> = { ru, en };

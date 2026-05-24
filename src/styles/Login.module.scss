@@ -185,29 +185,35 @@
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		gap: 10px;
-		width: 100%;
-		padding: 9px 20px;
-		background-color: #fc3f1d;
-		color: #fff;
-		border: none;
-		border-radius: 5px;
-		font-size: 14px;
-		font-family: var(--font-kanit);
-		letter-spacing: 0.5px;
+		gap: 12px;
+		width: calc(100% - 40px);
+		padding: 0 20px;
+		background-color: #ffffff;
+		color: #000000;
+		border: 1px solid rgba(0, 0, 0, 0.12);
+		border-radius: 8px;
+		font-size: 15px;
+		font-weight: 500;
+		font-family: "YS Text", "Helvetica Neue", Arial, sans-serif;
 		text-decoration: none;
 		cursor: pointer;
-		height: 40px;
+		height: 44px;
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+		transition: background-color 0.15s ease;
 
 		&:hover {
-			opacity: 0.85;
+			opacity: 1;
+			background-color: #f5f5f5;
 		}
 
-		&-logo {
-			font-size: 18px;
-			font-weight: 700;
-			line-height: 1;
-			font-family: "Arial Black", sans-serif;
+		&-icon {
+			width: 32px;
+			height: 32px;
+			background-image: url("/images/yandexIdIcon.svg");
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: center;
+			flex-shrink: 0;
 		}
 	}
 }

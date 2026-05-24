@@ -115,6 +115,33 @@ export default function Post({ post }: { post: IPost }) {
 									<p className={styles.post__about_date}>{formattedDate}</p>
 								</div>
 							</Link>
+							{(post._count?.comments ?? 0) > 0 && (
+								<div
+									className={styles.post__comments}
+									onClick={handleOpenFullPostPopup}
+								>
+									{post.comments && post.comments.length > 0 && (
+										<div className={styles["post__comments-avatars"]}>
+											{post.comments.map(c => (
+												<div
+													key={c.id}
+													style={{
+														backgroundImage: `url(${c.user.avatar})`
+													}}
+												/>
+											))}
+										</div>
+									)}
+									<span className={styles["post__comments-count"]}>
+										{post._count!.comments}{" "}
+										{post._count!.comments === 1
+											? "комментарий"
+											: post._count!.comments < 5
+												? "комментария"
+												: "комментариев"}
+									</span>
+								</div>
+							)}
 							<div className={styles.post__like}>
 								{loading ? (
 									<div className={styles.post__like_loader}></div>

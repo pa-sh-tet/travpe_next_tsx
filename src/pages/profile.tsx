@@ -35,6 +35,10 @@ function Profile() {
 	const { userPosts, status }: { userPosts: IPost[]; status: string } =
 		useSelector((state: RootState) => state.posts);
 
+	const visitedLocations = [
+		...new Set(userPosts.map(p => p.location).filter(Boolean))
+	].slice(0, 5) as string[];
+
 	useEffect(() => {
 		const userToken = localStorage.getItem("userToken");
 		if (!userToken) {
@@ -83,6 +87,25 @@ function Profile() {
 							)}
 						</div>
 					</div>
+					{user !== null && visitedLocations.length > 0 && (
+						<div
+							className={`${styles.profile__locations} ${styles.profile__block}`}
+						>
+							<p className={styles["profile__locations-title"]}>
+								Посещённые места
+							</p>
+							<ul className={styles["profile__locations-list"]}>
+								{visitedLocations.map((loc, i) => (
+									<li key={i} className={styles["profile__locations-item"]}>
+										<div className={styles["profile__locations-icon"]} />
+										<span className={styles["profile__locations-name"]}>
+											{loc}
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
 					{user !== null && (
 						<div className={styles.profile__content}>
 							<h2 className={styles["profile__content-title"]}>Недавние посты</h2>

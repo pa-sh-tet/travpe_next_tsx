@@ -12,4 +12,15 @@ export interface IPost {
 		avatar: string;
 	};
 	createdAt: string;
+	_count?: {
+		comments: number;
+	};
+	comments?: Array<{
+		id: number;
+		user: {
+			id: number;
+			username: string;
+			avatar: string;
+		};
+	}>;
 }

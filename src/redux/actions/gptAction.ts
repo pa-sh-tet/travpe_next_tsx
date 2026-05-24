@@ -16,3 +16,18 @@ export const fetchGigaPlace = createAsyncThunk(
 		}
 	}
 );
+
+export const fetchPersonalizedGigaPlace = createAsyncThunk(
+	"gpt/fetchPersonalizedPlace",
+	async (locations: string[], thunkAPI) => {
+		try {
+			const response = await axios.post(`${API_URL}/suggest-personalized`, {
+				locations
+			});
+			return response.data.place;
+		} catch (error) {
+			console.error(error);
+			return thunkAPI.rejectWithValue("Ошибка при загрузке данных из GigaChat");
+		}
+	}
+);

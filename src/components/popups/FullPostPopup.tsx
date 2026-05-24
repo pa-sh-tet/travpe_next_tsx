@@ -1,4 +1,5 @@
 import styles from "@/styles/FullPost.module.scss";
+import commentStyles from "@/styles/Comment.module.scss";
 import { useDispatch, useSelector } from "react-redux";
 import Popup from "./Popup";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -11,9 +12,16 @@ import { IPost } from "@/interfaces/Post";
 import PostSkeleton from "../PostSkeleton";
 import { useLikes } from "@/hooks/useLikes";
 import { likePost, unlikePost } from "@/redux/actions/likeActions";
+import {
+	fetchCommentsByPost,
+	createComment
+} from "@/redux/actions/commentActions";
+import Comment from "@/components/Comment";
+import { useEffect, useState } from "react";
 
 export default function FullPostPopup() {
 	const dispatch = useDispatch<AppDispatch>();
+	const [commentText, setCommentText] = useState("");
 
 	const {
 		statusPostById,
@@ -34,6 +42,14 @@ export default function FullPostPopup() {
 		(state: RootState) => state.likes
 	);
 
+	const { loading: commentLoading } = useSelector(
+		(state: RootState) => state.comments
+	);
+
+	const comments = useSelector((state: RootState) =>
+		postDataById ? (state.comments.commentsByPost[postDataById.id] ?? []) : []
+	);
+
 	const {
 		isFullPostPopupOpen
 	}: {
@@ -41,7 +57,21 @@ export default function FullPostPopup() {
 		postIdToOpen: number | null;
 	} = useSelector((state: RootState) => state.popup);
 
+	useEffect(() => {
+		if (postDataById?.id) {
+			dispatch(fetchCommentsByPost(postDataById.id));
+		}
+	}, [dispatch, postDataById?.id]);
+
 	if (!postDataById) return;
+
+	const handleCommentSubmit = async (e: React.FormEvent) => {
+		e.preventDefault();
+		const text = commentText.trim();
+		if (!text) return;
+		await dispatch(createComment({ postId: postDataById.id, content: text }));
+		setCommentText("");
+	};
 
 	const date = new Date(postDataById.createdAt);
 	const formattedDate = date.toLocaleDateString("ru-RU", {
@@ -132,6 +162,47 @@ export default function FullPostPopup() {
 							</div>
 							<div className={styles["full-post__description"]}>
 								{postDataById.content}
+							</div>
+							<div className={commentStyles.comments}>
+								<p className={commentStyles.comments__title}>
+									Комментарии{comments.length > 0 && ` (${comments.length})`}
+								</p>
+								<div className={commentStyles.comments__list}>
+									{comments.length === 0 ? (
+										<p className={commentStyles.comments__empty}>
+											Комментариев пока нет
+										</p>
+									) : (
+										comments.map(comment => (
+											<Comment key={comment.id} comment={comment} />
+										))
+									)}
+								</div>
+								{userToken ? (
+									<form
+										className={commentStyles.comments__form}
+										onSubmit={handleCommentSubmit}
+									>
+										<input
+											className={commentStyles.comments__input}
+											placeholder="Написать комментарий..."
+											value={commentText}
+											onChange={e => setCommentText(e.target.value)}
+											maxLength={280}
+										/>
+										<button
+											type="submit"
+											className={commentStyles.comments__submit}
+											disabled={commentLoading || !commentText.trim()}
+										>
+											{commentLoading ? "..." : "Отправить"}
+										</button>
+									</form>
+								) : (
+									<p className={commentStyles["comments__login-hint"]}>
+										Войдите, чтобы оставить комментарий
+									</p>
+								)}
 							</div>
 						</div>
 						{/* <button className={styles["full-post__close"]}></button> */}

@@ -47,6 +47,10 @@ function Profile() {
 	// Определяем, чей профиль открыт: свой или чужой
 	const isMyProfile = !id || currentUser?.id === Number(id);
 
+	const visitedLocations = [
+		...new Set(userPosts.map(p => p.location).filter(Boolean))
+	].slice(0, 5) as string[];
+
 	useEffect(() => {
 		if (isMyProfile) {
 			if (!currentUser) dispatch(fetchUserInfo());
@@ -95,6 +99,24 @@ function Profile() {
 						)}
 					</div>
 				</div>
+
+				{user && visitedLocations.length > 0 && (
+					<div
+						className={`${styles.profile__locations} ${styles.profile__block}`}
+					>
+						<p className={styles["profile__locations-title"]}>
+							Посещённые места
+						</p>
+						<ul className={styles["profile__locations-list"]}>
+							{visitedLocations.map((loc, i) => (
+								<li key={i} className={styles["profile__locations-item"]}>
+									<div className={styles["profile__locations-icon"]} />
+									<span className={styles["profile__locations-name"]}>{loc}</span>
+								</li>
+							))}
+						</ul>
+					</div>
+				)}
 
 				{user && (
 					<div className={styles.profile__content}>

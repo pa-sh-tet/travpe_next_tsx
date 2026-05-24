@@ -1,0 +1,144 @@
+@use "./mixins" as *;
+
+.comment {
+	display: flex;
+	flex-direction: row;
+	gap: 10px;
+	align-items: flex-start;
+
+	&__avatar {
+		width: 36px;
+		height: 36px;
+		min-width: 36px;
+		border-radius: 50%;
+		background-size: cover;
+		background-position: center;
+	}
+
+	&__body {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+	}
+
+	&__header {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		gap: 8px;
+	}
+
+	&__author {
+		font-size: 14px;
+		font-weight: 600;
+		color: #182a3d;
+		text-decoration: none;
+
+		&:hover {
+			opacity: 0.7;
+		}
+	}
+
+	&__date {
+		font-size: 12px;
+		color: #4f7396;
+	}
+
+	&__text {
+		font-size: 14px;
+		color: #374151;
+		line-height: 1.5;
+		word-break: break-word;
+	}
+
+	&__delete {
+		background: none;
+		border: none;
+		padding: 0;
+		cursor: pointer;
+		color: #9ca3af;
+		font-size: 12px;
+		margin-left: auto;
+		flex-shrink: 0;
+		align-self: center;
+
+		&:hover {
+			color: #ef4444;
+		}
+	}
+}
+
+.comments {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 16px;
+	padding-top: 16px;
+	border-top: 1px solid #e5e7eb;
+
+	&__title {
+		font-size: 15px;
+		font-weight: 600;
+		color: #182a3d;
+		margin-bottom: 4px;
+	}
+
+	&__list {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	&__empty {
+		font-size: 13px;
+		color: #9ca3af;
+	}
+
+	&__form {
+		display: flex;
+		flex-direction: row;
+		gap: 8px;
+		margin-top: 8px;
+	}
+
+	&__input {
+		flex: 1;
+		padding: 8px 12px;
+		border: 1px solid #d1d5db;
+		border-radius: 8px;
+		font-size: 14px;
+		outline: none;
+		font-family: inherit;
+
+		&:focus {
+			border-color: #335eb3;
+		}
+	}
+
+	&__submit {
+		padding: 8px 14px;
+		background-color: #335eb3;
+		color: #fff;
+		border: none;
+		border-radius: 8px;
+		font-size: 13px;
+		cursor: pointer;
+		white-space: nowrap;
+
+		&:hover:not(:disabled) {
+			opacity: 0.85;
+		}
+
+		&:disabled {
+			opacity: 0.5;
+			cursor: default;
+		}
+	}
+
+	&__login-hint {
+		font-size: 13px;
+		color: #9ca3af;
+		margin-top: 8px;
+	}
+}

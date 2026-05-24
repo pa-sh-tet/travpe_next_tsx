@@ -216,6 +216,54 @@
 		}
 	}
 
+	&__locations {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		margin-bottom: 25px;
+
+		&-title {
+			font-size: 18px;
+			font-weight: 600;
+			color: #182a3d;
+		}
+
+		&-list {
+			display: flex;
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 8px;
+		}
+
+		&-item {
+			display: flex;
+			flex-direction: row;
+			align-items: center;
+			gap: 6px;
+			background-color: #f0f4ff;
+			border-radius: 20px;
+			padding: 6px 12px;
+		}
+
+		&-icon {
+			width: 12px;
+			height: 12px;
+			background-image: url("/images/locationIcon.svg");
+			background-size: cover;
+			background-position: center;
+		}
+
+		&-name {
+			font-size: 14px;
+			color: #335eb3;
+		}
+
+		&-empty {
+			font-size: 14px;
+			color: #9ca3af;
+		}
+	}
+
 	&__content {
 		display: flex;
 		flex-direction: column;

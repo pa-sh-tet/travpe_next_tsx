@@ -92,7 +92,11 @@ function Login() {
 		if (!isValid) return;
 
 		try {
-			await dispatch(registerUser({ username, email, password, avatar }));
+			// .unwrap() пробрасывает ошибку отклонённого thunk в catch;
+			// без него переход на главную выполнялся даже при неудачной регистрации.
+			await dispatch(
+				registerUser({ username, email, password, avatar })
+			).unwrap();
 			router.push("/");
 		} catch (error) {
 			setRegisterError("Не удалось зарегистрироваться");
